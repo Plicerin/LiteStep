@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop theme spec 1.1 · LiteStep</title><meta name="description" content="Look up every v1 setting, accepted value and default.">
+<meta property="og:title" content="Desktop theme spec 1.1"><meta property="og:description" content="Look up every v1 setting, accepted value and default.">
+<meta property="og:image" content="https://plicerin.github.io/LiteStep/assets/slate.png">
+<meta name="theme-color" content="#0c131b"><link rel="icon" href="assets/step.svg">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body class="theme-spec"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><nav aria-label="Main"><a href="index.html">Overview</a><a href="themes.html">Themes</a><a href="docs.html" aria-current="page">Documentation</a><a href="first-look.html">News</a></nav><a class="github" href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main id="main"><div class="wrap article"><aside><a href="docs.html">← All documents</a><div class="rail"><a href="#files-and-identity">Files and identity</a><a href="#parsing-rules">Parsing rules</a><a href="#identity-and-placement">Identity and placement</a><a href="#running-applications">Running applications</a><a href="#start-menu-and-wordmark">Start, menu and wordmark</a><a href="#tray-clock-and-companions">Tray, clock and companions</a><a href="#palette">Palette</a><a href="#compatibility-and-user-choices">Compatibility and user choices</a><a href="#packaging-and-acceptance">Packaging and acceptance</a></div><a href="themes.html">Theme kit <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside><article><div class="label"><a href="docs.html">Documentation</a> / Reference</div><h1>LiteStep for Windows 11 · Desktop theme specification 1.1</h1><p><strong>File format 1</strong> · December 2026 · Windows 11 x64</p>
+<p>This revision documents the current loader. Keep <code>ThemeFormatVersion 1</code>.
+The revision number belongs to this document. Existing v1 themes continue
+to load. For a walkthrough, see <a href="create-a-theme.html">Make your first theme</a>.</p>
+<h2 id="files-and-identity">Files and identity</h2>
+<p>A theme defines one full-width bar at the top or bottom of the primary display,
+its task buttons, Start control, menu, tray, clock and selected companion settings.
+LiteStep supplies the controls, actions, window management and recovery.</p>
+<p>The smallest complete theme is a UTF-8 file named <code>theme.rc</code>.</p>
+<pre><code class="language-text">ThemeFormatVersion 1
+ThemeId example-minimal
+ThemeName &quot;Minimal&quot;
+</code></pre>
+<p>Use <code>skins/v1/&lt;ThemeId&gt;/theme.rc</code> inside the installation. For distribution,
+place <code>theme.rc</code> at the root of a ZIP. The launcher discovers the folder by
+ID. A different theme must use a different ID. Display names may change.
+The editor creates a folder-safe ID from the name entered in <strong>New from SLATE</strong>.</p>
+<h2 id="parsing-rules">Parsing rules</h2>
+<ul>
+<li>Write one key and one value per line, separated by whitespace. Order is free.
+A semicolon as the first non-space character starts a whole-line comment.
+Blank lines are ignored. Inline comments are invalid.</li>
+<li>Keys ignore case. Values use the spelling shown below. Unknown keys, duplicates,
+unsupported versions and invalid values fail validation. No module commands,
+expressions, includes, variables or executable actions are allowed.</li>
+<li>Use straight double quotes for text. A <strong>label</strong> begins with an ASCII letter
+or digit and may contain ASCII letters, digits, spaces, dots, underscores
+and hyphens. The length excludes quotes.</li>
+<li>A <strong>color</strong> is opaque ARGB written as <code>0xFFRRGGBB</code>. For example, RGB
+17, 98, 88 becomes <code>0xFF116258</code>. The editor has a color picker.</li>
+<li>Lengths use device-independent pixels. Keep the lowercase <code>dip</code> suffix.
+At 125% scaling, 48dip occupies 60 physical pixels. Do not pre-scale values.</li>
+<li>Only the first three keys are required. Defaults below come from the loader.
+A bundled SLATE theme may specify different values.</li>
+</ul>
+<h2 id="identity-and-placement">Identity and placement</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Values and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ThemeFormatVersion</td>
+<td>required</td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>ThemeId</td>
+<td>required</td>
+<td>1–48 lowercase ASCII letters, digits or hyphens. Start with a letter.</td>
+</tr>
+<tr>
+<td>ThemeName</td>
+<td>required</td>
+<td>Quoted label, 1–48 characters</td>
+</tr>
+<tr>
+<td>TaskbarPosition</td>
+<td>Top</td>
+<td>Top or Bottom</td>
+</tr>
+<tr>
+<td>TaskbarHeight</td>
+<td>48dip</td>
+<td>40dip, 48dip, 56dip or 64dip</td>
+</tr>
+<tr>
+<td>TaskbarAlwaysOnTop</td>
+<td>false</td>
+<td>true or false. Applies to the bar and its companions. Fullscreen windows can cover the bar.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="running-applications">Running applications</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Values and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TaskbarButtonWidth</td>
+<td>180dip</td>
+<td>120dip, 160dip, 180dip, 200dip or 240dip. A maximum, reduced as tasks accumulate.</td>
+</tr>
+<tr>
+<td>TaskbarButtonSpacing</td>
+<td>4dip</td>
+<td>0dip, 2dip, 4dip, 6dip, 8dip or 12dip</td>
+</tr>
+<tr>
+<td>TaskbarButtonCornerRadius</td>
+<td>0dip</td>
+<td>Integer from 0dip to 12dip</td>
+</tr>
+<tr>
+<td>TaskbarButtonFont</td>
+<td>&quot;Segoe UI&quot;</td>
+<td>Quoted font family, 1–64 ASCII letters, digits, spaces or hyphens. Start with a letter.</td>
+</tr>
+<tr>
+<td>TaskbarButtonFontSize</td>
+<td>13dip</td>
+<td>Integer from 11dip to 16dip</td>
+</tr>
+<tr>
+<td>TaskbarButtonFontWeight</td>
+<td>400</td>
+<td>400, 600 or 700</td>
+</tr>
+<tr>
+<td>TaskbarButtonIconSize</td>
+<td>20dip</td>
+<td>16dip, 20dip or 24dip</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="start-menu-and-wordmark">Start, menu and wordmark</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Values and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ApplicationsStyle</td>
+<td>Text</td>
+<td>Text uses ApplicationsText. Brand uses PopupBrandText. Metal uses three-state artwork.</td>
+</tr>
+<tr>
+<td>ApplicationsText</td>
+<td>&quot;Applications&quot;</td>
+<td>Quoted label, 1–24 characters</td>
+</tr>
+<tr>
+<td>ApplicationsWidth</td>
+<td>112dip</td>
+<td>96dip, 112dip, 128dip or 144dip</td>
+</tr>
+<tr>
+<td>ApplicationsButtonDesign</td>
+<td>Default</td>
+<td>Default, SlateStep, BrassKnob or GoldSeam. Applies to Metal.</td>
+</tr>
+<tr>
+<td>PopupWidth</td>
+<td>280dip</td>
+<td>240dip, 280dip, 320dip or 360dip</td>
+</tr>
+<tr>
+<td>PopupItemHeight</td>
+<td>34dip</td>
+<td>30dip, 34dip, 38dip or 42dip</td>
+</tr>
+<tr>
+<td>PopupBrandWidth</td>
+<td>40dip</td>
+<td>0dip, 24dip, 32dip, 40dip, 48dip, 56dip or 64dip. Zero hides the root menu strip.</td>
+</tr>
+<tr>
+<td>PopupBrandText</td>
+<td>&quot;LiteStep&quot;</td>
+<td>Quoted label, 1–24 characters</td>
+</tr>
+<tr>
+<td>PopupBrandFontSize</td>
+<td>24dip</td>
+<td>18dip, 20dip, 22dip, 24dip, 28dip or 32dip</td>
+</tr>
+</tbody>
+</table></div>
+<p>The strip adds to the root menu width. Submenus have no strip. With Metal,
+use matching, equal-sized PNGs for normal, hover and pressed states. The
+renderer fits them proportionally. Keep text and symbols at fixed coordinates
+across states so the button does not jump on hover.</p>
+<h2 id="tray-clock-and-companions">Tray, clock and companions</h2>
+<p>The right side runs from tray to workspace selector, volume, notifications
+and clock. With a compatible host and docked clock, each enabled companion
+icon reserves 32dip. Allow space for the tray arrow and the longest date.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Values and behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TaskbarTrayWidth</td>
+<td>160dip</td>
+<td>128dip, 160dip, 192dip or 224dip</td>
+</tr>
+<tr>
+<td>TaskbarClockWidth</td>
+<td>176dip</td>
+<td>144dip, 160dip, 176dip, 192dip or 208dip</td>
+</tr>
+<tr>
+<td>ClockStyle</td>
+<td>Plain</td>
+<td>Plain or Button. Button uses the task radius and derived bevel colors.</td>
+</tr>
+<tr>
+<td>ClockFormat</td>
+<td>12h</td>
+<td>12h or 24h. Both display the date.</td>
+</tr>
+<tr>
+<td>WorkspaceSelectorEnabled</td>
+<td>true</td>
+<td>true or false. Show the native desktop selector.</td>
+</tr>
+<tr>
+<td>VolumeEnabled</td>
+<td>true</td>
+<td>true or false. Show the speaker and volume controls.</td>
+</tr>
+<tr>
+<td>NotificationsEnabled</td>
+<td>true</td>
+<td>true or false. Show the notification control.</td>
+</tr>
+<tr>
+<td>MediaControls</td>
+<td>true</td>
+<td>true or false. Offer media commands in the menu.</td>
+</tr>
+<tr>
+<td>GlassMetricsEnabled</td>
+<td>false</td>
+<td>true or false. Request system usage widgets. Saved launcher module choices take precedence.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="palette">Palette</h2>
+<p>All entries use the color syntax above. Check text contrast in every task and menu state.</p>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Surface</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TaskbarColor</td>
+<td>0xFF171C24</td>
+<td>Main bar and companion background</td>
+</tr>
+<tr>
+<td>TaskbarButtonColor</td>
+<td>0xFF222A36</td>
+<td>Idle task</td>
+</tr>
+<tr>
+<td>TaskbarButtonHoverColor</td>
+<td>0xFF354359</td>
+<td>Hovered task and basis for raised clock artwork</td>
+</tr>
+<tr>
+<td>TaskbarButtonActiveColor</td>
+<td>0xFF294D70</td>
+<td>Foreground task</td>
+</tr>
+<tr>
+<td>TaskbarButtonFlashingColor</td>
+<td>0xFF735529</td>
+<td>Task requesting attention</td>
+</tr>
+<tr>
+<td>TaskbarButtonTextColor</td>
+<td>0xFFF1F5FA</td>
+<td>Task, menu and clock text</td>
+</tr>
+<tr>
+<td>PopupColor</td>
+<td>0xFF202833</td>
+<td>Menu background</td>
+</tr>
+<tr>
+<td>PopupHoverColor</td>
+<td>0xFF354D68</td>
+<td>Highlighted menu row</td>
+</tr>
+<tr>
+<td>PopupBrandColor</td>
+<td>0xFF111821</td>
+<td>Wordmark background</td>
+</tr>
+<tr>
+<td>PopupBrandTextColor</td>
+<td>0xFFB8CBE2</td>
+<td>Wordmark lettering</td>
+</tr>
+<tr>
+<td>DesktopIconTextColor</td>
+<td>0xFFF1F5FA</td>
+<td>Desktop icon labels</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="compatibility-and-user-choices">Compatibility and user choices</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Default</th>
+<th>Accepted only for older themes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>WindowSkinEnabled</td>
+<td>false</td>
+<td>true or false, ignored</td>
+</tr>
+<tr>
+<td>WindowDecorationsEnabled</td>
+<td>false</td>
+<td>true or false, ignored</td>
+</tr>
+</tbody>
+</table></div>
+<p>Omit both retired keys in new themes. The launcher controls Off, SLATE or
+EMBER and the per-application switches. Wallpaper remains a Windows or
+workspace choice. Theme assets can illustrate these choices without switching
+them on. The dock is a separate Rainmeter skin. A desktop theme cannot install
+Rainmeter or redefine a virtual desktop.</p>
+<h2 id="packaging-and-acceptance">Packaging and acceptance</h2>
+<p>Use <strong>Export ZIP…</strong> to produce a resource package. An explicit
+<code>theme-package.json</code> lists assets relative to the theme folder. Without a
+manifest the editor may add built-in artwork. Only include artwork you can
+share. The source and manifest each have a 64 KiB limit. A basic ZIP with
+only source and optional screenshot has a 9 MiB limit. A portable ZIP with a
+manifest has a 105 MiB limit. See <a href="packages.html">package rules</a>
+for allowed roles, hashes and image limits.</p>
+<p>Before sharing, run <strong>Check theme</strong>, export, install the ZIP into a fresh
+test copy and inspect both pointer states and the active task. Test your
+narrowest screen at your highest target scaling. Verify that Preview can
+revert. Missing fonts and clipped text require a visual check.</p>
+<p><a href="examples.html">Examples</a> · <a href="runtime.html">Renderer notes</a></p>
+<div class="next"><span class="label">Next up</span><a class="row" href="packages.html"><span><b>Theme packages</b><small>Bundle resources, declare artwork and validate a portable ZIP.</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><span>Windows 11 x64 · In development</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer></body></html>

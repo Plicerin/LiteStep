@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make your first theme · LiteStep</title><meta name="description" content="Build Quiet Coast in the editor or start with a short text file.">
+<meta property="og:title" content="Make your first theme"><meta property="og:description" content="Build Quiet Coast in the editor or start with a short text file.">
+<meta property="og:image" content="https://plicerin.github.io/LiteStep/assets/slate.png">
+<meta name="theme-color" content="#0c131b"><link rel="icon" href="assets/step.svg">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body class="create-a-theme"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><nav aria-label="Main"><a href="index.html">Overview</a><a href="themes.html">Themes</a><a href="docs.html" aria-current="page">Documentation</a><a href="first-look.html">News</a></nav><a class="github" href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main id="main"><div class="wrap article"><aside><a href="docs.html">← All documents</a><div class="rail"><a href="#try-harbor-first">Try Harbor first</a><a href="#make-a-theme-without-writing-code">Make a theme without writing code</a><a href="#prefer-a-text-editor">Prefer a text editor?</a><a href="#add-your-own-artwork">Add your own artwork</a><a href="#common-problems">Common problems</a></div><a href="themes.html">Theme kit <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside><article><div class="label"><a href="docs.html">Documentation</a> / Themes</div><h1>Make your first LiteStep theme</h1><p>Start in <strong>LiteStep-Launcher.exe → Settings → Preview / edit theme</strong>. You can
+design and export a theme while the desktop stays as it is. <strong>Preview…</strong> is the
+one step below that tries it on the desktop.</p>
+<h2 id="try-harbor-first">Try Harbor first</h2>
+<p>Choose <strong>Install ZIP…</strong> and open <a href="downloads/Harbor.zip">Harbor.zip</a> from the examples folder. Select
+<code>example-harbor</code> and open <strong>Desktop</strong>. Choose <strong>Normal</strong> to see the navy bar,
+sea-green active task and Harbor wordmark. Compare <strong>Hover</strong> and <strong>Pressed</strong>.
+The clock uses 24-hour time. This example uses native text and needs no images.</p>
+<h2 id="make-a-theme-without-writing-code">Make a theme without writing code</h2>
+<ol>
+<li>Choose <strong>New from SLATE</strong>, enter <strong>Quiet Coast</strong>, choose <strong>Original</strong> or
+<strong>Light</strong>, then click <strong>Create theme</strong>. The editor creates a separate copy
+with the ID <code>quiet-coast</code>. Start the name with a letter.</li>
+<li>Open <strong>Appearance</strong>. Select <strong>Taskbar Color</strong>, then <strong>Choose color…</strong>.
+Try a deep blue. Pick a lighter blue for <strong>Taskbar Button Hover Color</strong>
+and teal for <strong>Taskbar Button Active Color</strong>. Keep the text legible on
+all three colors. No hex entry is necessary.</li>
+<li>Set <strong>Taskbar Position</strong> to <strong>Top</strong> or <strong>Bottom</strong>. Try <strong>Clock Style</strong>
+set to <strong>Button</strong> and <strong>Clock Format</strong> set to <strong>24h</strong>. For a metal Start
+button, choose <strong>Brass Knob</strong> under <strong>Start button design</strong>. For a wordmark,
+set <strong>Applications Style</strong> to <strong>Brand</strong> and edit <strong>Popup Brand Text</strong>.</li>
+<li>Click <strong>Check theme</strong>. Resolve any errors in <strong>Checks</strong>. Then use
+<strong>Desktop → Normal</strong> and <strong>Enlarge</strong> to check spacing. An author screenshot
+is a saved image and will not reflect your edits.</li>
+<li><strong>Save</strong> writes your theme. To try it live, choose <strong>Preview…</strong> and
+<strong>Keep theme</strong> or <strong>Revert</strong>. If you do nothing, the preview reverts after
+60 seconds. Check the menu, active and hovered buttons, tray arrow and clock.</li>
+<li>Choose <strong>Export ZIP…</strong>. Test with <strong>Install ZIP…</strong> in a separate test copy.
+Importing a theme leaves the active desktop unchanged. If the same ID already
+has different contents, the editor preserves it. Give the variant a new ID.</li>
+</ol>
+<h2 id="prefer-a-text-editor">Prefer a text editor?</h2>
+<p>Create <code>skins/v1/quiet-coast/theme.rc</code> in a writable LiteStep folder, or
+use <strong>Starter kit…</strong> to generate a folder elsewhere. Use a different name
+if you already created Quiet Coast above. Save this complete example as UTF-8.</p>
+<pre><code class="language-text">ThemeFormatVersion 1
+ThemeId quiet-coast
+ThemeName &quot;Quiet Coast&quot;
+TaskbarPosition Bottom
+TaskbarColor 0xFF0B1D2B
+TaskbarButtonActiveColor 0xFF116258
+TaskbarButtonCornerRadius 7dip
+ApplicationsStyle Brand
+PopupBrandText &quot;Coast&quot;
+ClockStyle Button
+ClockFormat 24h
+</code></pre>
+<p>Reopen the editor to discover a manually added folder. The first three lines
+identify the theme. Everything else is optional. Edit an existing line instead
+of adding the same key twice. A size of <code>48dip</code> becomes 60 pixels at 125% scaling.</p>
+<p>For a full palette, open <a href="harbor.html">Harbor's source</a>.
+To use it in a new theme, keep your own three identity lines and replace the
+remaining settings with Harbor's settings after its identity lines.</p>
+<h2 id="add-your-own-artwork">Add your own artwork</h2>
+<p>For a custom Start button, use three PNGs of identical dimensions with the
+same margins. Keep the lettering in the same position in every state. Set
+<code>ApplicationsStyle Metal</code> and <code>ApplicationsButtonDesign Default</code>. Put these
+files inside the theme folder and save this as <code>theme-package.json</code> next to
+<code>theme.rc</code>.</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: 1,
+  &quot;assets&quot;: [
+    {&quot;role&quot;:&quot;start-normal&quot;,&quot;path&quot;:&quot;assets/normal.png&quot;},
+    {&quot;role&quot;:&quot;start-hover&quot;,&quot;path&quot;:&quot;assets/hover.png&quot;},
+    {&quot;role&quot;:&quot;start-pressed&quot;,&quot;path&quot;:&quot;assets/pressed.png&quot;},
+    {&quot;role&quot;:&quot;license&quot;,&quot;path&quot;:&quot;licenses/artwork.txt&quot;}
+  ]
+}
+</code></pre>
+<p>Include your actual artwork terms in <code>licenses/artwork.txt</code>. Run <strong>Check theme</strong>
+again. Use <strong>Set screenshot…</strong> only with an image you have checked for private
+information. The editor includes that screenshot in the ZIP.</p>
+<h2 id="common-problems">Common problems</h2>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>What to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A color fails validation</td>
+<td>Use <strong>Choose color…</strong> or write <code>0xFF</code> followed by six RGB digits.</td>
+</tr>
+<tr>
+<td>A setting is ignored</td>
+<td>Check saved launcher overrides. Decorations and Windows wallpaper have separate controls.</td>
+</tr>
+<tr>
+<td>The bar is too wide</td>
+<td>Reduce tray, clock or Start width. Test at the highest display scale you intend to support.</td>
+</tr>
+<tr>
+<td>The preview looks unchanged</td>
+<td>Switch from <strong>Author screenshot</strong> to <strong>Normal</strong>.</td>
+</tr>
+<tr>
+<td>A ZIP fails to install</td>
+<td>Put <code>theme.rc</code> at the ZIP root. Use <strong>Export ZIP…</strong> to refresh asset hashes after edits.</td>
+</tr>
+</tbody>
+</table></div>
+<p>See the <a href="theme-spec.html">v1 setting reference</a>, <a href="packages.html">package rules</a>
+and <a href="examples.html">additional examples</a>.</p>
+<div class="next"><span class="label">Next up</span><a class="row" href="examples.html"><span><b>Theme examples</b><small>Compare button states, clock designs, window frames and display scaling.</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><span>Windows 11 x64 · In development</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer></body></html>

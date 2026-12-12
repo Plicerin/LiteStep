@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desktop behavior · LiteStep</title><meta name="description" content="Understand how the runtime draws the bar and manages shared controls.">
+<meta property="og:title" content="Desktop behavior"><meta property="og:description" content="Understand how the runtime draws the bar and manages shared controls.">
+<meta property="og:image" content="https://plicerin.github.io/LiteStep/assets/slate.png">
+<meta name="theme-color" content="#0c131b"><link rel="icon" href="assets/step.svg">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body class="runtime"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><nav aria-label="Main"><a href="index.html">Overview</a><a href="themes.html">Themes</a><a href="docs.html" aria-current="page">Documentation</a><a href="first-look.html">News</a></nav><a class="github" href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main id="main"><div class="wrap article"><aside><a href="docs.html">← All documents</a><div class="rail"><a href="#defined-runtime-behavior">Defined runtime behavior</a></div><a href="themes.html">Theme kit <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside><article><div class="label"><a href="docs.html">Documentation</a> / Reference</div><h1>Desktop rendering and module behavior</h1><p>Implementation notes for maintainers. For theme keys, use the <a href="theme-spec.html">v1 specification</a>.</p>
+<h2 id="defined-runtime-behavior">Defined runtime behavior</h2>
+<ul>
+<li>The bar spans the primary display. Applications reserves the left region;
+tray and clock reserve the right region. Tasks use the remaining space.
+TaskbarButtonWidth is a maximum; buttons shrink as the number of tasks grows.
+Labels are left-aligned, vertically centered and ellipsized. Icons precede text.</li>
+<li>Tasks and Applications share six logical pixels of vertical inset and one row.
+Applications has a six-dip outer edge and the normal task-column gap; tray
+and clock occupy the bar height. Tray icons use the task icon size and
+eight logical pixels between columns. The tray stays within its assigned width;
+excess icons use the existing paging control instead of expanding over tasks.</li>
+<li>The v1 bar and companions share one window layer. By default, application
+windows can cover them. <code>TaskbarAlwaysOnTop true</code> keeps the bar above ordinary
+windows and hides its companions when it yields to fullscreen applications.
+Borderless fullscreen games are included. Returning to an ordinary window on
+that monitor restores the bar; a settings refresh preserves current coverage.
+Menus remain above their launching controls.</li>
+<li>The loader rejects a layout if Applications, tray, clock and a 240-dip task
+region cannot fit the display. Oversized launcher overrides can also be rejected.
+DPI/resolution changes use the existing display supervisor to rebuild layout.
+Multiple independent monitor bars and mixed-DPI guarantees are outside v1.</li>
+<li>Applications and desktop right-click open the shared menu. Clock opens the
+shared calendar. The system owns menu commands; a theme changes presentation.
+V1 does not embed arbitrary commands or define custom menu trees.</li>
+<li>Programs and Start Menu share an in-memory shortcut catalog for the desktop
+session. A worker scans user/common folders and resolves icons; opening menus
+does no shortcut enumeration or icon extraction. First-open loading can show
+a temporary message which fills automatically. Folder changes refresh the
+catalog, with a periodic fallback check; an already open menu keeps its entries
+stable and picks up updates the next time it opens. No theme setting is needed.</li>
+<li>Type while Programs is open to search cached program names and folder paths.
+Words match without case sensitivity; all words must match. Search results
+have twenty entries per page with Previous/Next commands. Arrow keys select,
+Enter launches, Backspace edits, and Escape clears a query before closing.
+The menu retains its folder view when the query is empty.
+Right-click a program (or use the Menu key/Shift+F10) for Open, Run as
+administrator, Open file location and Pin/unpin. File location selects the
+Start menu shortcut. Open launches that shortcut, preserving its arguments
+and working-directory behavior.
+Elevation is offered for executable shortcuts and may be unsupported by a
+particular app; cancelling UAC does not count as a launch.
+Up to 24 pinned programs appear first; the ten most recent successful launches
+from this menu follow, with Clear recent programs. Clearing recents preserves
+pins. Both lists are local to the current user in
+<code>%LOCALAPPDATA%/LiteStep/programs-menu.dat</code>, independent of the theme/package.
+Missing pins stay removable and cannot launch; missing recent entries are hidden.</li>
+<li>Media uses the current Windows media session; play/pause, previous, next and
+stop depend on the player's capabilities. Volume/mute use the default output.
+No active player is a valid state. No Winamp or default-app startup is implied.
+In real desktop mode, hardware volume and media commands use this shared
+service regardless of MediaControls visibility. Applications get the first
+chance to handle their own commands. The shell handles unclaimed volume,
+mute, play/pause, previous, next, stop, and separate play/pause commands.
+Explorer preview mode leaves hardware commands to Windows.</li>
+<li>Existing desktop wallpaper, icon folder and saved positions are user state.
+Selecting a theme preserves them. Wallpaper and folder selection remain in
+Native Desktop settings applies wallpaper, folder, icon visibility/size and clock
+choices without restarting. An explicit user clock choice takes precedence over
+ClockFormat in theme.rc; &quot;Skin default&quot; restores the theme's choice.</li>
+<li>Real desktop mode owns application notification icons. Coexistence preview
+retains Explorer and uses a sample tray icon; it is not proof of real tray coverage.</li>
+<li>Win+R, window switching, recovery and keyboard bindings belong to the runtime.
+Existing explicit custom bindings are preserved. In full desktop mode,
+Win+Shift+S invokes native <code>!DesktopCapture</code>: drag a rectangle to copy pixels
+to the clipboard, or Escape to cancel. Alt+F1 opens Applications. The capture
+selector also supports arrows, Space to set the start, and Enter to copy.
+A compact capture bar is centered on the monitor where capture starts. Help
+(F1) toggles keyboard instructions. The bar hides during dragging and is never
+included in the copied pixels. It uses the shared dialog palette and draws
+text directly at the starting monitor's DPI.
+Completing a capture opens a SLATE result preview with explicit clipboard
+status, Copy, Save as and Open in Snipping Tool. It automatically sends a
+lossless PNG of the selection to the installed Snipping Tool editor through
+Windows' targeted file launcher. The preview remains available if activation
+fails; app startup never blocks the desktop's UI thread. A reusable native
+helper retains the file handoffs for the session so Snipping Tool can finish
+reading them after activation returns. Requests have a bounded timeout; the
+helper is cleaned up on session exit or crash, without closing Snipping Tool.
+&quot;Sent to Snipping Tool&quot; acknowledges the handoff, not image-load completion.
+Editor handoff uses
+temporary <code>LiteStep-Captures/capture-{GUID}.png</code> files under the user's temp
+folder; files older than seven days are cleaned on a later capture. Save as
+creates a separate permanent PNG. Cancelled selections create no file.
+This is LiteStep's region capture, not Microsoft's Snipping Tool editor or
+recording UI; that app's Explorer-free capture integration remains unresolved.
+Win+R and menu Run share the native <code>!DesktopRun</code> host action, with no script
+process or console. Existing Run history is retained across the change.
+Run, Desktop Settings, Calendar, capture bar and capture preview inherit PopupColor for their surface/title bar, TaskbarColor for
+its input, TaskbarButtonColor for buttons, PopupHoverColor for hover/history
+selection, TaskbarButtonActiveColor for the Open action, and the shared taskbar
+text color/font/size/weight. Font sizes scale on the dialog's monitor. These
+settings are compiled to Run* runtime keys; no separate Run skin is required.
+Windows high contrast takes precedence over the custom control palette.</li>
+<li>Task buttons track visible application windows, including modern application
+frames, and reconcile missed window events. Minimized applications retain their
+buttons; hidden, cloaked, child and ordinary tool windows do not appear.
+Independent application windows keep separate buttons. Owned modal dialogs
+activate through their owner's button; an explicit APPWINDOW remains separate.
+Clicking the active, minimizable application minimizes it; other clicks restore
+or activate its available window/dialog. Right-click offers Restore, Minimize,
+Maximize and Close, with unavailable actions disabled. Commands request normal
+application behavior and never terminate a process. Refresh/reload reconstructs
+buttons from live windows. No new theme keys or button artwork are required.</li>
+<li>Session menu controls provide Lock, Sleep, Sign out, Restart Windows and
+Shut down through <code>!DesktopSession Lock|Sleep|SignOut|Restart|ShutDown</code>.
+These are shared runtime actions, advertised by the hash-bound
+<code>native-session-v1</code> service; they require no per-theme commands or images.
+Each opens a native themed confirmation with Cancel selected by default.
+Unsupported sleep is disabled with an explanation. Windows requests run in
+a separate native helper, preserve normal application shutdown prompts and
+never use forced-close flags. Privilege failures leave the desktop running.
+The recovery coordinator restores temporary desktop settings and waits out
+an OS end-session sequence before attempting Explorer recovery; cancellation
+permits normal recovery again. No startup or registered-shell setting changes.
+The original Restart LiteStep and Return to Explorer entries remain separate.</li>
+<li>Native Win+E opens File Explorer and Win+I requests Windows Settings. Existing
+custom bindings win. Windows activation runs outside the module UI thread and
+reports failures without stopping LiteStep or automatically restoring Explorer.
+Settings tries direct application activation and then its registered URI;
+success requires an actual visible Settings window, not just a launch result.
+Its native helper is limited to 15 seconds. In a full desktop session, the
+startup starts Windows' System32/ShellAppRuntime.exe to provide
+packaged-app activation. LiteStep recognizes only that owned process's shell
+window; a foreign shell or tray still triggers recovery. The runtime is
+allowed to claim its shell role before the controller retires the original
+Explorer process and releases its stale app registrations. Visible Explorer
+windows prevent retirement; the request asks the user to close them first.
+Settings activation waits for this handoff to finish. The runtime is
+stopped on session exit or host failure, before Explorer recovery. It does
+not replace the LiteStep taskbar, wallpaper or icons. This depends on the
+Windows runtime being installed; activation failures leave LiteStep running.</li>
+<li>Run cancellation, Calendar and Desktop Settings close return focus to the
+previous visible window when they still own focus. Dialogs move back onto an
+available monitor after a display change. Menus support arrows, Home/End,
+Enter and Escape. Page Up/Down move up to ten selectable items without wrapping.
+Typing selects a matching prefix in ordinary menus; repeated initial letters
+cycle matches. Programs retains its full catalogue search. Typing never runs
+a command; Enter activates the selection. Alt+F1 opens Applications.</li>
+<li>The real-session supervisor watches settled monitor/DPI changes even when the
+launcher is closed. It recompiles the current v1 layout and applies it live,
+preserving process IDs and notification registrations. It uses the latest
+successfully applied source in <code>session-theme.rc</code>, including launcher overrides.
+A transient failure retries after five and fifteen seconds, then stops until
+another display change or manual restart. No repeated desktop restarts occur.</li>
+<li>Resume notifications are coalesced for two seconds before refreshing visual
+resources, replaying tray notifications and re-registering nKey shortcuts.
+The supervisor then reapplies geometry even if the monitor inventory is unchanged.
+Clock/time-change notifications use the same repair path. Two bounded retries
+handle temporarily unavailable resources without a restart loop.</li>
+<li>Taskbar choices remain separate from theme artwork. Saves are serialized,
+flushed and atomically replaced; <code>taskbar-controls.json.backup</code> retains the
+preceding valid save. A damaged primary loads the backup. If neither is valid,
+both are preserved and Apply reports the problem instead of resetting choices.</li>
+<li>After one abnormal taskbar or module-host exit, the session controller restarts
+only that component using its active RC file. The healthy component and user
+applications remain running. Each component has one recovery attempt per real
+session and a fifteen-second readiness deadline. A second crash, simultaneous
+failure or failed replacement falls back to the independent Explorer watchdog.
+Startup failures, normal module closes and explicit Stop never trigger this
+component restart. Existing shell ownership and notification guards still apply.</li>
+<li>Tray hover, press, tooltips and the overflow chevron use the shared palette.
+Real desktop startup also starts the owned Windows shell runtime and waits
+for it to claim the desktop shell role before reporting ready. This avoids
+leaving that role vacant until Settings or screenshot editing is first used.
+The runtime is stopped with the session before Explorer recovery.
+Click the chevron for the next page, right-click for the previous page.
+The mouse wheel also pages through overflow, accumulating partial wheel steps.
+Appearance refresh preserves the current page (clamped when the icon count
+changes). Tooltips stay on the icon's monitor and disappear when the icon is
+removed or paged out. Dead application owners are pruned automatically, and
+a re-registered GUID binds to the new application's callback window. These are
+shared module behaviors; themes need no additional settings or images.</li>
+<li>Launcher Apply recompiles the current v1 appearance and refreshes the existing
+processes. Notification identities/callbacks, desktop ownership and icon positions
+survive. Failed updates restore the previous generated configuration. Changes to
+the loaded module set require Reload; changing themes also follows normal loading.</li>
+</ul>
+<p>The loader validates the theme before stopping an active preview; required runtime
+providers are checked before launch. Source theme files are never rewritten by
+compilation. Launcher size/position overrides are separate user preferences.</p>
+<div class="next"><span class="label">Next up</span><a class="row" href="first-look.html"><span><b>Introducing SLATE</b><small>A first look at LiteStep for Windows 11 and the road to release.</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><span>Windows 11 x64 · In development</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer></body></html>

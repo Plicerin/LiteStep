@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Window decorations · LiteStep</title><meta name="description" content="Define title bars, tabs and caption buttons in decoration.ini.">
+<meta property="og:title" content="Window decorations"><meta property="og:description" content="Define title bars, tabs and caption buttons in decoration.ini.">
+<meta property="og:image" content="https://plicerin.github.io/LiteStep/assets/slate.png">
+<meta name="theme-color" content="#0c131b"><link rel="icon" href="assets/step.svg">
+<link rel="stylesheet" href="assets/site.css"><script src="assets/site.js" defer></script></head>
+<body class="decorations"><a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><nav aria-label="Main"><a href="index.html">Overview</a><a href="themes.html">Themes</a><a href="docs.html" aria-current="page">Documentation</a><a href="first-look.html">News</a></nav><a class="github" href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></header>
+<main id="main"><div class="wrap article"><aside><a href="docs.html">← All documents</a><div class="rail"><a href="#ownership-and-supported-scope">Ownership and supported scope</a><a href="#package-and-selection">Package and selection</a><a href="#syntax">Syntax</a><a href="#geometry-and-rendering">Geometry and rendering</a><a href="#authoring-and-verification">Authoring and verification</a></div><a href="themes.html">Theme kit <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></aside><article><div class="label"><a href="docs.html">Documentation</a> / Reference</div><h1>LiteStep decoration theme specification, version 1</h1><p>Status: implemented for the optional decoration integration preview. This is a
+decoration sub-theme contract, not a replacement for the desktop/taskbar theme
+spec. Notepad and Explorer consume the same file through the same renderer.</p>
+<h2 id="ownership-and-supported-scope">Ownership and supported scope</h2>
+<p>The framework owns attachment, DPI handling, painting, native caption actions,
+process identity checks, caching, restoration and cleanup. Application adapters
+own discovery of native tab/control bounds and safe recoloring of existing XAML
+surfaces. A theme is <strong>data only</strong>: no hooks, scripts, module names or application
+selectors. Adding a design requires no application-adapter edits or recompilation.</p>
+<p>Version 1 controls title-gap and tab surface colors, caption button dimensions,
+spacing, shapes, finish, glyph colors, and interaction-state treatment. It supports
+two generic vector finishes: <code>bevel</code> and <code>flat</code>. These are rendering primitives,
+not SLATE/EMBER-specific code paths.</p>
+<p>Native tab shapes, fonts, text, close-tab controls, New tab, resize margins,
+navigation controls and the outer DWM border/corner silhouette remain native.
+The current adapters recolor dark native surfaces; v1 designs should use dark
+surfaces with sufficient contrast for native light text. A light-app-mode adapter,
+arbitrary window-border shapes, font overrides, custom glyph paths, PNG/SVG assets,
+nine-slice art, animations and live theme switching are <strong>not supported in v1</strong>.
+Do not declare such fields: unknown fields are rejected rather than ignored.</p>
+<h2 id="package-and-selection">Package and selection</h2>
+<pre><code class="language-text">Themes/
+  MyDesign/
+    decoration.ini
+</code></pre>
+<p>The panel discovers these files, displays their <code>Name</code> values and defaults to the
+bundled SLATE design. The selected file is copied to each adapter's private IPC
+directory before attachment. The host validates that snapshot before injection;
+the target validates it again before making any visual changes. Themes do not
+contain asset paths or executable content.</p>
+<p>Each attachment uses an immutable snapshot. Stop and close both disposable test
+windows before changing designs, then open fresh ones. The adapter DLL remains
+pinned until the app process exits; this restriction avoids stale objects or paint
+cache entries from an earlier design. The design selector enforces this boundary.</p>
+<h2 id="syntax">Syntax</h2>
+<p>INI text, ASCII-compatible UTF-8 without BOM, at most 32 KiB. Exact case-sensitive
+section/key names. Blank lines and whole-line <code>;</code> or <code>#</code> comments are permitted.
+No inline comments. All listed keys are required. Duplicate or unknown keys,
+unknown sections, malformed colors, unsupported versions and out-of-range metrics
+are errors. No partial theme or silent fallback is applied in the managed module.</p>
+<p>Colors are opaque <code>#RRGGBB</code>. Lengths are integer device-independent pixels (DIPs).
+Names are nonempty, at most 64 bytes, with no tab/newline characters.</p>
+<h3><code>[Decoration]</code></h3>
+<div class="table" tabindex="0"><table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Allowed values / meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Version</code></td>
+<td>Exactly <code>1</code></td>
+</tr>
+<tr>
+<td><code>Name</code></td>
+<td>Display name</td>
+</tr>
+<tr>
+<td><code>Finish</code></td>
+<td><code>bevel</code> or <code>flat</code></td>
+</tr>
+<tr>
+<td><code>ButtonWidth</code></td>
+<td>24–60 DIPs</td>
+</tr>
+<tr>
+<td><code>ButtonHeight</code></td>
+<td>18–36 DIPs</td>
+</tr>
+<tr>
+<td><code>ButtonGap</code></td>
+<td>0–12 DIPs</td>
+</tr>
+<tr>
+<td><code>RightInset</code></td>
+<td>0–20 DIPs</td>
+</tr>
+<tr>
+<td><code>ButtonRadius</code></td>
+<td>0–10 DIPs; zero gives square corners; diameter must fit height</td>
+</tr>
+<tr>
+<td><code>BevelWidth</code></td>
+<td>1–3 DIPs; also the outline width for flat buttons</td>
+</tr>
+<tr>
+<td><code>GlyphSize</code></td>
+<td>3–6 DIPs, half the nominal glyph span</td>
+</tr>
+<tr>
+<td><code>GlyphStroke</code></td>
+<td>1–2 DIPs</td>
+</tr>
+<tr>
+<td><code>PressOffset</code></td>
+<td>0–2 DIPs; glyph displacement while pressed</td>
+</tr>
+<tr>
+<td><code>InactiveMix</code></td>
+<td>0–255, blend strength toward <code>InactiveMixColor</code></td>
+</tr>
+<tr>
+<td><code>DisabledMix</code></td>
+<td>0–255, additional blend strength toward <code>InactiveMixColor</code></td>
+</tr>
+<tr>
+<td><code>HoverMix</code></td>
+<td>0–255, blend strength toward <code>HoverMixColor</code></td>
+</tr>
+<tr>
+<td><code>TitleColor</code></td>
+<td>Title gap, tab rail and unselected tab surface</td>
+</tr>
+<tr>
+<td><code>SelectedTabColor</code></td>
+<td>Selected native tab surface</td>
+</tr>
+<tr>
+<td><code>HoverTabColor</code></td>
+<td>Unselected native tab hover surface</td>
+</tr>
+<tr>
+<td><code>HighlightColor</code></td>
+<td>Bevel highlights or flat outline highlight</td>
+</tr>
+<tr>
+<td><code>ShadowColor</code></td>
+<td>Bevel shadows or flat pressed darkening</td>
+</tr>
+<tr>
+<td><code>InactiveMixColor</code></td>
+<td>Inactive/disabled button tint</td>
+</tr>
+<tr>
+<td><code>HoverMixColor</code></td>
+<td>Enabled hovered button tint</td>
+</tr>
+<tr>
+<td><code>DisabledGlyphColor</code></td>
+<td>Disabled caption glyph</td>
+</tr>
+</tbody>
+</table></div>
+<h3><code>[Minimize]</code>, <code>[Maximize]</code>, <code>[Close]</code></h3>
+<p>Each section requires <code>FaceColor</code> and <code>GlyphColor</code>. Restore uses the Maximize
+section with the native restore glyph and action. Glyphs keep their conventional
+meanings; themes cannot change what a button does or enable an unavailable action.</p>
+<p>Normal uses the face and glyph colors. Inactive and disabled blending precedes
+enabled-hover blending. Press reverses the bevel lighting or darkens the flat
+face toward ShadowColor, and applies PressOffset. Disabled uses DisabledGlyphColor.
+Bevel gradient stops and lighting strengths are defined by the renderer's v1
+finish; themes select its palette, geometry and state tint strengths.</p>
+<h2 id="geometry-and-rendering">Geometry and rendering</h2>
+<p>Width, gap and inset use Windows <code>MulDiv(value, dpi, 96)</code> rounding. Height uses
+<code>floor(ButtonHeight * dpi / 96)</code>. Faces are centered vertically within the native
+title row. SLATE's 39×26 DIP dimensions yield <strong>49×32 actual pixels at 125%</strong>, matching
+the accepted reference. No raster image is stretched. Vector edges are rendered
+at the destination DPI with antialiasing; glyphs align to the pixel grid.</p>
+<p>Numeric validation is only the first check. At runtime all three faces must fit
+the host's existing caption reservation and title row. A schema-valid 60-DIP-wide
+design can therefore still be rejected on a particular host. The adapter rolls
+back rather than shrinking artwork, moving native tabs, covering the New tab
+button or enlarging caption space. Rounded native tab cutouts remain untouched.</p>
+<p>The complete native caption allocation is covered to hide old caption pixels.
+Only the new button faces perform caption actions. Vacated old button hit targets
+become drag space; genuine frame-resize hits remain native.</p>
+<h2 id="authoring-and-verification">Authoring and verification</h2>
+<p>Copy one of the complete bundled examples:</p>
+<ul>
+<li><code>Themes/SLATE/decoration.ini</code>: raised, rounded steel/blue/brass controls.</li>
+<li><code>Themes/EMBER/decoration.ini</code>: smaller square, flat controls with warm charcoal
+surfaces and a terracotta close button.</li>
+</ul>
+<p>Validate before testing:</p>
+<pre><code class="language-text">DecorationThemeTool.exe --check &quot;Themes\MyDesign\decoration.ini&quot;
+DecorationThemeTool.exe --test Themes output-folder
+</code></pre>
+<p>The second command is the bundled SLATE/EMBER regression and generates a contact
+sheet. It checks both designs with the same renderer, four DPIs, state distinction,
+unsafe geometry rejection and malformed inputs. Real application fixtures also
+verify both themes through apply, tab changes, restoration and callback cleanup.
+Manual acceptance is still required for native tab overflow, interactive movement,
+hover, caption actions and compositor behavior on the user's display.</p>
+<div class="next"><span class="label">Next up</span><a class="row" href="runtime.html"><span><b>Desktop behavior</b><small>Understand how the runtime draws the bar and manages shared controls.</small></span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a></div></article></div></main>
+<footer><div class="wrap"><a class="brand" href="index.html"><img src="assets/step.svg" width="35" height="31" alt="">LiteStep</a><span>Windows 11 x64 · In development</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="https://github.com/Plicerin/LiteStep">GitHub <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></footer></body></html>
