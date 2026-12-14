@@ -44,7 +44,7 @@ def emit(slug,title,desc,main,section='Documentation'):
 <body class="{slug}"><a class="skip" href="#main">Skip to content</a>
 <header><div class="wrap">{brand}<nav aria-label="Main">{nav}</nav><a class="github" href="{repo}">GitHub {icon('go')}</a></div></header>
 <main id="main">{main}</main>
-<footer><div class="wrap">{brand}<span>Windows 11 x64 · In development</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="{repo}">GitHub {icon('go')}</a></div></footer></body></html>"""
+<footer><div class="wrap">{brand}<span>Windows 11 x64 · Beta 1</span><a href="docs.html">Docs</a><a href="credits.html">Credits &amp; licenses</a><a href="{repo}">GitHub {icon('go')}</a></div></footer></body></html>"""
     (out/f'{slug}.html').write_text(html,encoding='utf-8')
 
 def render(source):
@@ -86,7 +86,7 @@ emit('docs','Documentation','Browse LiteStep setup, recovery, theme guides and t
 <label hidden id="filter">{icon('search')}<input type="search" aria-label="Search documentation" placeholder="Search guides and settings…" autocomplete="off"></label>
 <p id="result" role="status"></p>
 <div id="library">{catalog}</div><script type="application/json" id="terms">{json.dumps(index).replace('<','&lt;')}</script></div>""")
-for slug,title,desc,section in [('index','LiteStep for Windows 11','Explore the SLATE desktop, follow development and build your first LiteStep theme.','Overview'),('themes','Themes and downloads','Download the v1 theme kit and Harbor example, and try the SLATE button designs.','Themes')]:
+for slug,title,desc,section in [('index','LiteStep for Windows 11','Download LiteStep Beta 1 for Windows 11 x64, explore the SLATE desktop and build your first theme.','Overview'),('themes','Themes and downloads','Download the v1 theme kit and Harbor example, and try the SLATE button designs.','Themes')]:
     template=(root/f'{slug}.html').read_text(encoding='utf8')
     for key in arrows:
         template=template.replace('@'+key+'@',icon(key))

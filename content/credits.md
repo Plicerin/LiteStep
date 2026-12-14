@@ -14,6 +14,6 @@ The SLATE desktop image was edited for privacy using generative tools. Some smal
 
 ## Distribution
 
-The downloads here contain theme data and documentation. They do not include the desktop runtime, third-party application binaries or an installer. Build coverage and third-party redistribution review are still in progress.
+The [Beta 1 desktop ZIP](https://github.com/Plicerin/LiteStep/releases/tag/v0.25.0-beta.1) includes the launcher, desktop runtime, component notices and source for the LiteStep core and LSAPI. The [theme kit](themes.html) is a separate download for theme authors.
 
 [Visit the LiteStep repository](https://github.com/Plicerin/LiteStep)

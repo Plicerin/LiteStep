@@ -22,7 +22,4 @@ You can already [read the theme guide](create-a-theme.html) and [download the au
 
 ## When can I try it?
 
-The Windows 11 desktop is still in testing. We’re checking fresh installations, recovery and distribution requirements before publishing a desktop build. The theme kit contains examples and documentation only.
-
-Follow [LiteStep on GitHub](https://github.com/Plicerin/LiteStep) for updates. We’ll link the first public desktop build here when it’s ready.
-
+**December 14 update** · [Beta 1 is available for Windows 11 x64](https://github.com/Plicerin/LiteStep/releases/tag/v0.25.0-beta.1). We’d love to hear how it runs on your hardware. The [first-run guide](getting-started.html) walks you through previewing LiteStep while Explorer stays running and returning to Windows.

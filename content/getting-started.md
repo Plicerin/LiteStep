@@ -1,6 +1,6 @@
 # Try LiteStep and return to Windows
 
-This guide describes the Windows 11 development build. The public desktop download is still pending. If you have only the theme kit, start with [the text editor example](create-a-theme.html#prefer-a-text-editor).
+[Download Beta 1 for Windows 11 x64](https://github.com/Plicerin/LiteStep/releases/download/v0.25.0-beta.1/LiteStep-0.25.0-beta.1-win-x64.zip) or [read the release notes and check the SHA-256](https://github.com/Plicerin/LiteStep/releases/tag/v0.25.0-beta.1). This unsigned build is for testing. Save your work and try a spare account or VM first. If you have only the theme kit, start with [the text editor example](create-a-theme.html#prefer-a-text-editor).
 
 ## Before you start
 
