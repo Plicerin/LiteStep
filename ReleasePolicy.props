@@ -1,0 +1,6 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+ <ItemDefinitionGroup>
+  <ClCompile><MultiProcessorCompilation>false</MultiProcessorCompilation></ClCompile>
+  <Link><GenerateDebugInformation>true</GenerateDebugInformation><AdditionalOptions>/PDBALTPATH:%_PDB% %(AdditionalOptions)</AdditionalOptions></Link>
+ </ItemDefinitionGroup>
+</Project>

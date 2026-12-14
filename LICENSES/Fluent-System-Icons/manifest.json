@@ -1,0 +1,161 @@
+{
+  "repository": "https://github.com/microsoft/fluentui-system-icons",
+  "revision": "4bf6b786b16f120595efcee8911c74392fa29c14",
+  "icons": [
+    {
+      "id": "apps",
+      "upstream": "assets/Apps/SVG/ic_fluent_apps_20_regular.svg",
+      "sha256": "69554ad42b056af10fe104a7e4ece5fd71a15ba7c92a09eac0b5139383c3a62a"
+    },
+    {
+      "id": "history",
+      "upstream": "assets/History/SVG/ic_fluent_history_20_regular.svg",
+      "sha256": "37c96212d4efc8c37b0b7d7181d00011153ec2375d387442d0f8c73e2541ed6a"
+    },
+    {
+      "id": "folder",
+      "upstream": "assets/Folder/SVG/ic_fluent_folder_20_regular.svg",
+      "sha256": "7fb7fb2567a518b9e09997c9ddd4588a78c9e02fd1c3e2bb714efa7798a2e560"
+    },
+    {
+      "id": "music_note_2",
+      "upstream": "assets/Music Note 2/SVG/ic_fluent_music_note_2_20_regular.svg",
+      "sha256": "96d841d4d8addf33481e364b65e6a9f5b710fb0aa3f737957421b929a4678327"
+    },
+    {
+      "id": "window_console",
+      "upstream": "assets/Window Console/SVG/ic_fluent_window_console_20_regular.svg",
+      "sha256": "f2b46d93f5b922c79ecd04c9cbad61c26f6bd0491b80763de4409f059c43a202"
+    },
+    {
+      "id": "screenshot",
+      "upstream": "assets/Screenshot/SVG/ic_fluent_screenshot_20_regular.svg",
+      "sha256": "18ef44f2f696b139acb0bf8a56232b65eb3b2e5a55125dcbb91f847cc719c412"
+    },
+    {
+      "id": "calendar_ltr",
+      "upstream": "assets/Calendar LTR/SVG/ic_fluent_calendar_ltr_20_regular.svg",
+      "sha256": "eefff0ad01757bbaf1b0ceefaa1f5f2da95dafd58be7616b733dcb6fc55ac9ac"
+    },
+    {
+      "id": "settings",
+      "upstream": "assets/Settings/SVG/ic_fluent_settings_20_regular.svg",
+      "sha256": "ac5bdb808bed91dc8c0b6f346e7a0a1ee1901fc4b50f5641987498a65e200685"
+    },
+    {
+      "id": "desktop",
+      "upstream": "assets/Desktop/SVG/ic_fluent_desktop_20_regular.svg",
+      "sha256": "07c553f0bc7c79deec787f4c8eda5276873f80241a7970e38cba88620ba9f046"
+    },
+    {
+      "id": "window_multiple",
+      "upstream": "assets/Window Multiple/SVG/ic_fluent_window_multiple_20_regular.svg",
+      "sha256": "48b7bf051e96dfc5a9c402ff2125d7c9e2f5ae1860f04ff2afbf7d53d851fa9b"
+    },
+    {
+      "id": "power",
+      "upstream": "assets/Power/SVG/ic_fluent_power_20_regular.svg",
+      "sha256": "e29f64cc7f913418505e3cfce061076440dbce1db20ed8424e197388e28adc98"
+    },
+    {
+      "id": "lock_closed",
+      "upstream": "assets/Lock Closed/SVG/ic_fluent_lock_closed_20_regular.svg",
+      "sha256": "71582e20cc3028bc1ac0abb985d4ca9a0c3073b0c8d3c78969ff43ec22cb5467"
+    },
+    {
+      "id": "weather_moon",
+      "upstream": "assets/Weather Moon/SVG/ic_fluent_weather_moon_20_regular.svg",
+      "sha256": "9ffadd57a15c85524fdb979f42773e2a58199b07ccc39b188d7a6a1392a41cbe"
+    },
+    {
+      "id": "sign_out",
+      "upstream": "assets/Sign Out/SVG/ic_fluent_sign_out_20_regular.svg",
+      "sha256": "d1f5a71d52abd196a909cfb2e1f3a75e078780fe1429d63cbf45221e3ea001a1"
+    },
+    {
+      "id": "arrow_clockwise",
+      "upstream": "assets/Arrow Clockwise/SVG/ic_fluent_arrow_clockwise_20_regular.svg",
+      "sha256": "ab803364462aa202e1d26eb8fec8ff988c108f742e62b1442a0db4e0d3304800"
+    },
+    {
+      "id": "arrow_sort",
+      "upstream": "assets/Arrow Sort/SVG/ic_fluent_arrow_sort_20_regular.svg",
+      "sha256": "2f4c40b5fa1a5dff788f77b5b1d41c61f388d0a45ebfb9a10343fe7904ba119a"
+    },
+    {
+      "id": "alert",
+      "upstream": "assets/Alert/SVG/ic_fluent_alert_20_regular.svg",
+      "sha256": "71baa585b5effa33b12695c294e9b5301c141307caf125b865984f7217a6b7d3"
+    },
+    {
+      "id": "chart_multiple",
+      "upstream": "assets/Chart Multiple/SVG/ic_fluent_chart_multiple_20_regular.svg",
+      "sha256": "16be5df81c437ecba1408f0ce26e97b92c834627584c7dc9eeb0c9a3816f4749"
+    },
+    {
+      "id": "document",
+      "upstream": "assets/Document/SVG/ic_fluent_document_20_regular.svg",
+      "sha256": "9a4df1411feac56af539710455c0da05ed81c72b65f8c66c9775ca2f63552980"
+    },
+    {
+      "id": "arrow_download",
+      "upstream": "assets/Arrow Download/SVG/ic_fluent_arrow_download_20_regular.svg",
+      "sha256": "28e752ccfd95feb1850de1da3d170f34fd31765417d3431a7dbf3da89840ea33"
+    },
+    {
+      "id": "image",
+      "upstream": "assets/Image/SVG/ic_fluent_image_20_regular.svg",
+      "sha256": "3a0db668b30da746f0bf6805c9c95debf35d1180aa3e7033b9409898f7e3c876"
+    },
+    {
+      "id": "play",
+      "upstream": "assets/Play/SVG/ic_fluent_play_20_regular.svg",
+      "sha256": "0666c1378f63d4d5c32f91b4107086bc14799dff306027976be591da8843ae45"
+    },
+    {
+      "id": "previous",
+      "upstream": "assets/Previous/SVG/ic_fluent_previous_20_regular.svg",
+      "sha256": "2b8ebcc27e29ed98f40d83227077b89d71d9ab3e24ea820de4bd7a20c5823b50"
+    },
+    {
+      "id": "next",
+      "upstream": "assets/Next/SVG/ic_fluent_next_20_regular.svg",
+      "sha256": "81ef6555ecdd9cb74c5360a96d892571778997efb0f7edb14dce759ed5888486"
+    },
+    {
+      "id": "stop",
+      "upstream": "assets/Stop/SVG/ic_fluent_stop_20_regular.svg",
+      "sha256": "8023e072d92bf65ac7647ae651d828d083834abc2eee1a2d24d64e10815d493a"
+    },
+    {
+      "id": "speaker_2",
+      "upstream": "assets/Speaker 2/SVG/ic_fluent_speaker_2_20_regular.svg",
+      "sha256": "42e7c3f32201be44f3252e263fedc2abf8c43da81c8b95ab7878795e3f3d53da"
+    },
+    {
+      "id": "speaker_1",
+      "upstream": "assets/Speaker 1/SVG/ic_fluent_speaker_1_20_regular.svg",
+      "sha256": "9b8bc9965fc7c71fa04c82df280e34402b3e5243b906dade9b5d4ef3d6fb7caf"
+    },
+    {
+      "id": "speaker_mute",
+      "upstream": "assets/Speaker Mute/SVG/ic_fluent_speaker_mute_20_regular.svg",
+      "sha256": "c2734788021ec460bf579cbc6acdd87ea25f71e6aaecf15184a09a5025df082c"
+    },
+    {
+      "id": "paint_brush",
+      "upstream": "assets/Paint Brush/SVG/ic_fluent_paint_brush_20_regular.svg",
+      "sha256": "eabda6155fed08da0b6d9e726d116e77bf2fd7d5809893508b71849bcee12bf4"
+    },
+    {
+      "id": "grid",
+      "upstream": "assets/Grid/SVG/ic_fluent_grid_20_regular.svg",
+      "sha256": "ad71db325e5c3521696f990a485a39d812871033ec85cbcc73b0ca0cbf50a55e"
+    },
+    {
+      "id": "dismiss",
+      "upstream": "assets/Dismiss/SVG/ic_fluent_dismiss_20_regular.svg",
+      "sha256": "e84ad771fa8afba8e3ef52c98d9ab2d8ef4fc8e23c5954766a1c4e88fc13b355"
+    }
+  ]
+}
